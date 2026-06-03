@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escala de Likert - Prácticas Preprofesionales</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #eef7f5;
+      color: #1f2937;
+      padding: 24px;
+    }
+
+    .contenedor {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #16a34a);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .tarjeta {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .tarjeta h2 {
+      color: #0f766e;
+      margin-bottom: 12px;
+    }
+
+    .descripcion {
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .grid-datos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .escala-info {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .escala-info div {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .escala-info strong {
+      color: #0f766e;
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th {
+      background: #0f766e;
+      color: white;
+      padding: 12px;
+      font-size: 14px;
+      text-align: center;
+      border: 1px solid #0f766e;
+    }
+
+    td {
+      border: 1px solid #dbe3ef;
+      padding: 12px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fffd;
+    }
+
+    .numero {
+      text-align: center;
+      font-weight: bold;
+      color: #0f766e;
+      width: 55px;
+    }
+
+    .indicador {
+      min-width: 320px;
+      line-height: 1.5;
+    }
+
+    .opcion {
+      text-align: center;
+      width: 110px;
+    }
+
+    input[type="radio"] {
+      transform: scale(1.25);
+      cursor: pointer;
+    }
+
+    .resultado {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      border-left: 7px solid #0f766e;
+    }
+
+    .resultado div {
+      background: white;
+      border: 1px solid #dbe3ef;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .resultado span {
+      display: block;
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .resultado strong {
+      color: #0f766e;
+      font-size: 22px;
+    }
+
+    .interpretacion {
+      padding: 7px 10px;
+      border-radius: 10px;
+      color: white !important;
+      display: inline-block;
+      font-size: 15px !important;
+    }
+
+    .muy-favorable {
+      background: #16a34a;
+    }
+
+    .favorable {
+      background: #0f766e;
+    }
+
+    .moderada {
+      background: #f59e0b;
+    }
+
+    .poco-favorable {
+      background: #ea580c;
+    }
+
+    .desfavorable {
+      background: #dc2626;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #0f766e;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #115e59;
+      transform: translateY(-2px);
+    }
+
+    .btn-limpiar {
+      background: #dc2626;
+    }
+
+    .btn-limpiar:hover {
+      background: #b91c1c;
+    }
+
+    .nota {
+      margin-top: 12px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 12px;
+      }
+
+      .grid-datos,
+      .resultado,
+      .escala-info {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      header h1 {
+        font-size: 23px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .botones {
+        display: none;
+      }
+
+      .tarjeta,
+      header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contenedor">
+    <header>
+      <h1>Escala de Likert Digital</h1>
+      <p>Instrumento cuantitativo para valorar la experiencia de las prácticas preprofesionales de los estudiantes de quinto ciclo.</p>
+    </header>
+
+    <section class="tarjeta">
+      <h2>Datos generales</h2>
+
+      <div class="grid-datos">
+        <div>
+          <label for="estudiante">Nombre del estudiante</label>
+          <input type="text" id="estudiante" placeholder="Escriba su nombre" />
+        </div>
+
+        <div>
+          <label for="ciclo">Ciclo / paralelo</label>
+          <input type="text" id="ciclo" placeholder="Ejemplo: Quinto ciclo" />
+        </div>
+
+        <div>
+          <label for="institucion">Institución de prácticas</label>
+          <input type="text" id="institucion" placeholder="Nombre de la institución receptora" />
+        </div>
+
+        <div>
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" />
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Instrucciones</h2>
+      <p class="descripcion">
+        Lea cada indicador y seleccione una opción según su nivel de acuerdo. No existen respuestas correctas o incorrectas.
+      </p>
+
+      <div class="escala-info">
+        <div><strong>1</strong>Totalmente en desacuerdo</div>
+        <div><strong>2</strong>En desacuerdo</div>
+        <div><strong>3</strong>Ni de acuerdo ni en desacuerdo</div>
+        <div><strong>4</strong>De acuerdo</div>
+        <div><strong>5</strong>Totalmente de acuerdo</div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Indicadores de la escala de Likert</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>N.º</th>
+            <th>Indicadores</th>
+            <th>1<br>Totalmente en desacuerdo</th>
+            <th>2<br>En desacuerdo</th>
+            <th>3<br>Neutral</th>
+            <th>4<br>De acuerdo</th>
+            <th>5<br>Totalmente de acuerdo</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="numero">1</td>
+            <td class="indicador">Las actividades asignadas durante las prácticas estuvieron relacionadas con la formación académica.</td>
+            <td class="opcion"><input type="radio" name="q1" value="1"></td>
+            <td class="opcion"><input type="radio" name="q1" value="2"></td>
+            <td class="opcion"><input type="radio" name="q1" value="3"></td>
+            <td class="opcion"><input type="radio" name="q1" value="4"></td>
+            <td class="opcion"><input type="radio" name="q1" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">2</td>
+            <td class="indicador">Tuve oportunidades de aplicar los conocimientos adquiridos en la carrera.</td>
+            <td class="opcion"><input type="radio" name="q2" value="1"></td>
+            <td class="opcion"><input type="radio" name="q2" value="2"></td>
+            <td class="opcion"><input type="radio" name="q2" value="3"></td>
+            <td class="opcion"><input type="radio" name="q2" value="4"></td>
+            <td class="opcion"><input type="radio" name="q2" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">3</td>
+            <td class="indicador">Las prácticas permitieron comprender mejor el campo profesional.</td>
+            <td class="opcion"><input type="radio" name="q3" value="1"></td>
+            <td class="opcion"><input type="radio" name="q3" value="2"></td>
+            <td class="opcion"><input type="radio" name="q3" value="3"></td>
+            <td class="opcion"><input type="radio" name="q3" value="4"></td>
+            <td class="opcion"><input type="radio" name="q3" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">4</td>
+            <td class="indicador">Las tareas realizadas fueron acordes al nivel de formación.</td>
+            <td class="opcion"><input type="radio" name="q4" value="1"></td>
+            <td class="opcion"><input type="radio" name="q4" value="2"></td>
+            <td class="opcion"><input type="radio" name="q4" value="3"></td>
+            <td class="opcion"><input type="radio" name="q4" value="4"></td>
+            <td class="opcion"><input type="radio" name="q4" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">5</td>
+            <td class="indicador">Las prácticas fortalecieron las habilidades profesionales.</td>
+            <td class="opcion"><input type="radio" name="q5" value="1"></td>
+            <td class="opcion"><input type="radio" name="q5" value="2"></td>
+            <td class="opcion"><input type="radio" name="q5" value="3"></td>
+            <td class="opcion"><input type="radio" name="q5" value="4"></td>
+            <td class="opcion"><input type="radio" name="q5" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">6</td>
+            <td class="indicador">Mejoré mi capacidad para resolver problemas en contextos reales.</td>
+            <td class="opcion"><input type="radio" name="q6" value="1"></td>
+            <td class="opcion"><input type="radio" name="q6" value="2"></td>
+            <td class="opcion"><input type="radio" name="q6" value="3"></td>
+            <td class="opcion"><input type="radio" name="q6" value="4"></td>
+            <td class="opcion"><input type="radio" name="q6" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">7</td>
+            <td class="indicador">Desarrollé habilidades de comunicación profesional.</td>
+            <td class="opcion"><input type="radio" name="q7" value="1"></td>
+            <td class="opcion"><input type="radio" name="q7" value="2"></td>
+            <td class="opcion"><input type="radio" name="q7" value="3"></td>
+            <td class="opcion"><input type="radio" name="q7" value="4"></td>
+            <td class="opcion"><input type="radio" name="q7" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">8</td>
+            <td class="indicador">Las prácticas favorecieron mi capacidad para trabajar en equipo.</td>
+            <td class="opcion"><input type="radio" name="q8" value="1"></td>
+            <td class="opcion"><input type="radio" name="q8" value="2"></td>
+            <td class="opcion"><input type="radio" name="q8" value="3"></td>
+            <td class="opcion"><input type="radio" name="q8" value="4"></td>
+            <td class="opcion"><input type="radio" name="q8" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">9</td>
+            <td class="indicador">Recibí una orientación adecuada por parte del tutor institucional.</td>
+            <td class="opcion"><input type="radio" name="q9" value="1"></td>
+            <td class="opcion"><input type="radio" name="q9" value="2"></td>
+            <td class="opcion"><input type="radio" name="q9" value="3"></td>
+            <td class="opcion"><input type="radio" name="q9" value="4"></td>
+            <td class="opcion"><input type="radio" name="q9" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">10</td>
+            <td class="indicador">El tutor de prácticas brindó apoyo cuando lo necesité.</td>
+            <td class="opcion"><input type="radio" name="q10" value="1"></td>
+            <td class="opcion"><input type="radio" name="q10" value="2"></td>
+            <td class="opcion"><input type="radio" name="q10" value="3"></td>
+            <td class="opcion"><input type="radio" name="q10" value="4"></td>
+            <td class="opcion"><input type="radio" name="q10" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">11</td>
+            <td class="indicador">La comunicación con los responsables de la práctica fue efectiva.</td>
+            <td class="opcion"><input type="radio" name="q11" value="1"></td>
+            <td class="opcion"><input type="radio" name="q11" value="2"></td>
+            <td class="opcion"><input type="radio" name="q11" value="3"></td>
+            <td class="opcion"><input type="radio" name="q11" value="4"></td>
+            <td class="opcion"><input type="radio" name="q11" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">12</td>
+            <td class="indicador">Recibí retroalimentación que contribuyó a mi aprendizaje.</td>
+            <td class="opcion"><input type="radio" name="q12" value="1"></td>
+            <td class="opcion"><input type="radio" name="q12" value="2"></td>
+            <td class="opcion"><input type="radio" name="q12" value="3"></td>
+            <td class="opcion"><input type="radio" name="q12" value="4"></td>
+            <td class="opcion"><input type="radio" name="q12" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">13</td>
+            <td class="indicador">El ambiente de trabajo favoreció mi aprendizaje.</td>
+            <td class="opcion"><input type="radio" name="q13" value="1"></td>
+            <td class="opcion"><input type="radio" name="q13" value="2"></td>
+            <td class="opcion"><input type="radio" name="q13" value="3"></td>
+            <td class="opcion"><input type="radio" name="q13" value="4"></td>
+            <td class="opcion"><input type="radio" name="q13" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">14</td>
+            <td class="indicador">Fui tratado con respeto por los miembros de la institución receptora.</td>
+            <td class="opcion"><input type="radio" name="q14" value="1"></td>
+            <td class="opcion"><input type="radio" name="q14" value="2"></td>
+            <td class="opcion"><input type="radio" name="q14" value="3"></td>
+            <td class="opcion"><input type="radio" name="q14" value="4"></td>
+            <td class="opcion"><input type="radio" name="q14" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">15</td>
+            <td class="indicador">Me sentí integrado al equipo de trabajo.</td>
+            <td class="opcion"><input type="radio" name="q15" value="1"></td>
+            <td class="opcion"><input type="radio" name="q15" value="2"></td>
+            <td class="opcion"><input type="radio" name="q15" value="3"></td>
+            <td class="opcion"><input type="radio" name="q15" value="4"></td>
+            <td class="opcion"><input type="radio" name="q15" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">16</td>
+            <td class="indicador">La institución proporcionó las condiciones necesarias para desarrollar mis actividades.</td>
+            <td class="opcion"><input type="radio" name="q16" value="1"></td>
+            <td class="opcion"><input type="radio" name="q16" value="2"></td>
+            <td class="opcion"><input type="radio" name="q16" value="3"></td>
+            <td class="opcion"><input type="radio" name="q16" value="4"></td>
+            <td class="opcion"><input type="radio" name="q16" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">17</td>
+            <td class="indicador">Estoy satisfecho con la experiencia de prácticas preprofesionales.</td>
+            <td class="opcion"><input type="radio" name="q17" value="1"></td>
+            <td class="opcion"><input type="radio" name="q17" value="2"></td>
+            <td class="opcion"><input type="radio" name="q17" value="3"></td>
+            <td class="opcion"><input type="radio" name="q17" value="4"></td>
+            <td class="opcion"><input type="radio" name="q17" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">18</td>
+            <td class="indicador">Considero que las prácticas contribuyeron a mi crecimiento profesional.</td>
+            <td class="opcion"><input type="radio" name="q18" value="1"></td>
+            <td class="opcion"><input type="radio" name="q18" value="2"></td>
+            <td class="opcion"><input type="radio" name="q18" value="3"></td>
+            <td class="opcion"><input type="radio" name="q18" value="4"></td>
+            <td class="opcion"><input type="radio" name="q18" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">19</td>
+            <td class="indicador">Recomendaría esta institución como espacio de prácticas para otros estudiantes.</td>
+            <td class="opcion"><input type="radio" name="q19" value="1"></td>
+            <td class="opcion"><input type="radio" name="q19" value="2"></td>
+            <td class="opcion"><input type="radio" name="q19" value="3"></td>
+            <td class="opcion"><input type="radio" name="q19" value="4"></td>
+            <td class="opcion"><input type="radio" name="q19" value="5"></td>
+          </tr>
+
+          <tr>
+            <td class="numero">20</td>
+            <td class="indicador">La experiencia cumplió mis expectativas de formación profesional.</td>
+            <td class="opcion"><input type="radio" name="q20" value="1"></td>
+            <td class="opcion"><input type="radio" name="q20" value="2"></td>
+            <td class="opcion"><input type="radio" name="q20" value="3"></td>
+            <td class="opcion"><input type="radio" name="q20" value="4"></td>
+            <td class="opcion"><input type="radio" name="q20" value="5"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="resultado">
+        <div>
+          <span>Ítems respondidos</span>
+          <strong id="respondidos">0 / 20</strong>
+        </div>
+
+        <div>
+          <span>Puntaje total</span>
+          <strong id="puntaje">0 / 100</strong>
+        </div>
+
+        <div>
+          <span>Promedio</span>
+          <strong id="promedio">0.00</strong>
+        </div>
+
+        <div>
+          <span>Interpretación</span>
+          <strong id="interpretacion" class="interpretacion desfavorable">Sin completar</strong>
+        </div>
+      </div>
+
+      <div class="botones">
+        <button onclick="calcularResultados()">Calcular resultados</button>
+        <button onclick="window.print()">Imprimir / Guardar en PDF</button>
+        <button class="btn-limpiar" onclick="limpiarFormulario()">Limpiar formulario</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Tabla de interpretación</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Rango del promedio</th>
+            <th>Nivel de valoración</th>
+            <th>Interpretación</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>100</td>
+            <td>Totalmente de acuerdo</td>
+            <td>La experiencia de prácticas fue valorada de manera altamente positiva.</td>
+          </tr>
+
+          <tr>
+            <td>80 - 99</td>
+            <td>De acuerdo</td>
+            <td>La experiencia fue positiva, aunque puede mejorarse en algunos aspectos.</td>
+          </tr>
+
+          <tr>
+            <td>60 - 79</td>
+            <td>Neutral</td>
+            <td>La experiencia fue aceptable, pero presenta aspectos que requieren fortalecimiento.</td>
+          </tr>
+
+          <tr>
+            <td>40 - 59</td>
+            <td>En desacuerdo</td>
+            <td>La experiencia presentó varias limitaciones en el proceso formativo.</td>
+          </tr>
+
+          <tr>
+            <td>20 - 39</td>
+            <td>Totalmente en desacuerdo</td>
+            <td>La experiencia no cumplió adecuadamente con las expectativas de formación.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="nota">
+        Nota: el puntaje máximo es 100 puntos. El promedio se calcula dividiendo el puntaje total entre los 20 indicadores.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("fecha").valueAsDate = new Date();
+
+    function obtenerInterpretacion(promedio) {
+      if (promedio >= 4.21) {
+        return ["Muy favorable", "muy-favorable"];
+      } else if (promedio >= 3.41) {
+        return ["Favorable", "favorable"];
+      } else if (promedio >= 2.61) {
+        return ["Moderada", "moderada"];
+      } else if (promedio >= 1.81) {
+        return ["Poco favorable", "poco-favorable"];
+      } else {
+        return ["Desfavorable", "desfavorable"];
+      }
+    }
+
+    function calcularResultados() {
+      let puntaje = 0;
+      let respondidos = 0;
+      const totalItems = 20;
+      const puntajeMaximo = 100;
+
+      for (let i = 1; i <= totalItems; i++) {
+        const seleccionado = document.querySelector(`input[name="q${i}"]:checked`);
+
+        if (seleccionado) {
+          puntaje += Number(seleccionado.value);
+          respondidos++;
+        }
+      }
+
+      const promedio = respondidos > 0 ? puntaje / respondidos : 0;
+
+      document.getElementById("respondidos").textContent = `${respondidos} / ${totalItems}`;
+      document.getElementById("puntaje").textContent = `${puntaje} / ${puntajeMaximo}`;
+      document.getElementById("promedio").textContent = promedio.toFixed(2);
+
+      const interpretacion = document.getElementById("interpretacion");
+
+      if (respondidos < totalItems) {
+        interpretacion.textContent = "Incompleto";
+        interpretacion.className = "interpretacion moderada";
+        return;
+      }
+
+      const [texto, clase] = obtenerInterpretacion(promedio);
+      interpretacion.textContent = texto;
+      interpretacion.className = "interpretacion " + clase;
+    }
+
+    function limpiarFormulario() {
+      const confirmar = confirm("¿Desea limpiar todas las respuestas registradas?");
+
+      if (!confirmar) return;
+
+      document.querySelectorAll("input").forEach(input => {
+        if (input.type === "radio") {
+          input.checked = false;
+        } else if (input.type === "date") {
+          input.valueAsDate = new Date();
+        } else {
+          input.value = "";
+        }
+      });
+
+      document.getElementById("respondidos").textContent = "0 / 20";
+      document.getElementById("puntaje").textContent = "0 / 100";
+      document.getElementById("promedio").textContent = "0.00";
+      document.getElementById("interpretacion").textContent = "Sin completar";
+      document.getElementById("interpretacion").className = "interpretacion desfavorable";
+    }
+
+    document.querySelectorAll("input[type='radio']").forEach(radio => {
+      radio.addEventListener("change", calcularResultados);
+    });
+
+    calcularResultados();
+  </script>
+</body>
+</html>
